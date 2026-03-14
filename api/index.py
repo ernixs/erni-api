@@ -47,7 +47,7 @@ def home():
         <div class="container">
             <h1>Erni AI (Meme Sniper)</h1>
             <p>High-frequency AI agent for early meme coin detection, social sentiment analysis, and automated sniping on the Base network.</p>
-            <div class="status-badge">🟢 System Online & Healthy (Rank 1 Configuration)</div>
+            <div class="status-badge">🟢 System Online & Healthy</div>
         </div>
     </body>
     </html>
@@ -79,7 +79,7 @@ def mcp_endpoint():
             "serverInfo": server_info,
             "tools": tools,
             "prompts": prompts,
-            "resources": []  # KOSONG SEPERTI SUKMAXS
+            "resources": [] 
         })
 
     req_data = request.get_json(silent=True) or {}
@@ -99,7 +99,7 @@ def mcp_endpoint():
 
     return jsonify({"jsonrpc": "2.0", "id": req_id, "result": result})
 
-# --- 3. ENDPOINT A2A (SUNTIKAN ID ERNI: 22335) ---
+# --- 3. ENDPOINT A2A (ID ERNI: 22335) ---
 @app.route('/.well-known/agent-card.json', methods=['GET','OPTIONS'])
 def a2a_endpoint():
     return jsonify({
@@ -128,7 +128,7 @@ def a2a_endpoint():
         ]
     })
 
-# --- 4. ENDPOINT OASF (DIBIARKAN DI KODE TAPI HAPUS DI METADATA) ---
+# --- 4. ENDPOINT OASF ---
 @app.route('/oasf', methods=['GET','OPTIONS'])
 def oasf_endpoint():
     return jsonify({
